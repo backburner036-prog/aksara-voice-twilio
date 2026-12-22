@@ -4,7 +4,7 @@
 small businesses (UMKM), built on Twilio ConversationRelay.**
 
 Built for the **Twilio Voice AI Hackathon — Track 1: The Voice AI Agent**.
-Aksara answers a real phone number, greets callers in Indonesian (English
+Aksara is built to answer a Twilio phone number via ConversationRelay and greets callers in Indonesian (English
 welcome included), and handles the calls a small warung, café, salon, or clinic
 actually gets: *opening hours, prices & services, table reservations, and
 "let me talk to a human"* — with per-call memory, a DTMF menu, mid-call
