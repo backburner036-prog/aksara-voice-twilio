@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aksara Voice — Resepsionis Suara UMKM</title>
+<style>
+  :root{
+    --ink:#2b1608; --paper:#f7ead2; --card:#fff8ea;
+    --sogan:#7a3b12; --sogan2:#a85b1e; --gold:#c9972f; --teal:#14665a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Georgia,'Times New Roman',serif; color:var(--ink);
+    background:
+      /* batik kawung: overlapping ellipses */
+      radial-gradient(ellipse 42px 26px at 50% 50%, transparent 58%, rgba(122,59,18,.20) 60%, transparent 66%),
+      radial-gradient(ellipse 26px 42px at 50% 50%, transparent 58%, rgba(20,102,90,.16) 60%, transparent 66%),
+      var(--paper);
+    background-size:84px 84px,84px 84px,auto;
+    min-height:100vh; padding:24px 14px 48px;
+  }
+  .wrap{max-width:880px;margin:0 auto}
+  header{text-align:center;margin-bottom:8px}
+  .gunungan{width:120px;height:auto;filter:drop-shadow(0 4px 6px rgba(43,22,8,.35))}
+  h1{margin:4px 0 2px;font-size:2.2rem;letter-spacing:.04em;color:var(--sogan)}
+  .tag{margin:0;color:var(--teal);font-style:italic}
+  .band{
+    height:14px;margin:16px 0;border-radius:7px;
+    background:repeating-linear-gradient(45deg,var(--sogan) 0 14px,var(--gold) 14px 28px,var(--teal) 28px 42px,var(--paper) 42px 56px);
+    border:1px solid rgba(43,22,8,.35);
+  }
+  .card{
+    background:var(--card);border:2px solid var(--sogan);border-radius:14px;
+    padding:18px;box-shadow:0 8px 24px rgba(43,22,8,.18);
+  }
+  .howto{font-size:.95rem;line-height:1.55}
+  .howto b{color:var(--sogan)}
+  #log{display:flex;flex-direction:column;gap:10px;min-height:220px;margin:14px 0}
+  .bubble{max-width:82%;padding:10px 14px;border-radius:14px;line-height:1.45;white-space:pre-wrap}
+  .bot{align-self:flex-start;background:#f3e2c2;border:1px solid var(--gold);border-bottom-left-radius:4px}
+  .me{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+  .meta{font-size:.75rem;opacity:.75;margin-top:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .chips button,.send,.reset{
+    font:inherit;cursor:pointer;border-radius:999px;padding:8px 14px;
+    border:1.5px solid var(--sogan);background:var(--paper);color:var(--ink);
+  }
+  .chips button:hover{background:#f3e2c2}
+  form{display:flex;gap:8px}
+  input[type=text]{
+    flex:1;font:inherit;padding:11px 14px;border-radius:999px;
+    border:1.5px solid var(--sogan);background:#fff;color:var(--ink);
+  }
+  .send{background:var(--sogan);color:#fff;border-color:var(--sogan)}
+  .send:hover{background:var(--sogan2)}
+  .reset{background:transparent}
+  details{margin-top:14px}
+  summary{cursor:pointer;color:var(--sogan);font-weight:bold}
+  pre{background:#2b1608;color:#f7ead2;padding:12px;border-radius:10px;overflow:auto;font-size:.8rem}
+  footer{text-align:center;margin-top:18px;font-size:.85rem;opacity:.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <!-- Wayang gunungan (tree of life), inline SVG, no external assets -->
+    <svg class="gunungan" viewBox="0 0 120 150" role="img" aria-label="Gunungan wayang">
+      <path d="M60 4 C88 30 104 62 104 96 C104 122 86 140 60 146 C34 140 16 122 16 96 C16 62 32 30 60 4 Z"
+            fill="#7a3b12" stroke="#c9972f" stroke-width="3"/>
+      <path d="M60 16 C80 38 93 64 93 94 C93 114 79 129 60 134 C41 129 27 114 27 94 C27 64 40 38 60 16 Z"
+            fill="#a85b1e"/>
+      <path d="M60 132 L60 58" stroke="#f7ead2" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#14665a" stroke="#f7ead2" stroke-width="1.4">
+        <ellipse cx="42" cy="52" rx="13" ry="7" transform="rotate(-38 42 52)"/>
+        <ellipse cx="78" cy="52" rx="13" ry="7" transform="rotate(38 78 52)"/>
+        <ellipse cx="38" cy="78" rx="14" ry="7" transform="rotate(-30 38 78)"/>
+        <ellipse cx="82" cy="78" rx="14" ry="7" transform="rotate(30 82 78)"/>
+        <ellipse cx="42" cy="104" rx="13" ry="7" transform="rotate(-22 42 104)"/>
+        <ellipse cx="78" cy="104" rx="13" ry="7" transform="rotate(22 78 104)"/>
+      </g>
+      <circle cx="60" cy="44" r="10" fill="#c9972f" stroke="#f7ead2" stroke-width="2"/>
+      <circle cx="60" cy="44" r="4" fill="#7a3b12"/>
+      <path d="M34 128 Q60 116 86 128" fill="none" stroke="#c9972f" stroke-width="3"/>
+    </svg>
+    <h1>Aksara Voice</h1>
+    <p class="tag">Resepsionis suara bilingual untuk UMKM Indonesia — powered by Twilio Voice</p>
+  </header>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <section class="card">
+    <p class="howto"><b>Cara coba / How to try:</b> klik tombol contoh di bawah atau ketik
+      pesanmu (Bahasa Indonesia atau English), lalu tekan <b>Kirim</b>. Coba alur reservasi
+      sampai selesai, atau minta bicara dengan manusia. Demo ini memakai endpoint
+      <code>/simulate</code> — jalur yang sama persis dengan webhook telepon Twilio,
+      tanpa perlu menelepon. <i>Click a sample or type in Indonesian or English.</i></p>
+
+    <div id="log" aria-live="polite"></div>
+
+    <div class="chips">
+      <button type="button" data-msg="Jam buka berapa?">🕗 Jam buka</button>
+      <button type="button" data-msg="Harga menunya berapa?">💰 Harga</button>
+      <button type="button" data-msg="Saya mau reservasi meja">📅 Reservasi</button>
+      <button type="button" data-msg="What are your opening hours?">🇬🇧 Opening hours</button>
+      <button type="button" data-msg="How much is the family package?">🇬🇧 Prices</button>
+      <button type="button" data-msg="I want to book a table">🇬🇧 Book a table</button>
+      <button type="button" data-msg="Saya mau bicara dengan manusia">🙋 Manusia / Human</button>
+    </div>
+
+    <form id="form">
+      <input type="text" id="input" autocomplete="off"
+             placeholder="Tulis pesan… / Type a message…" aria-label="Pesan">
+      <button class="send" type="submit">Kirim</button>
+      <button class="reset" type="button" id="reset">Ulang</button>
+    </form>
+
+    <details>
+      <summary>Ringkasan panggilan / Call summary (JSON)</summary>
+      <pre id="summary">—</pre>
+    </details>
+  </section>
+
+  <footer>Aksara Voice · FastAPI + Twilio Voice TwiML · batik kawung &amp; gunungan wayang, tanpa aset eksternal</footer>
+</div>
+
+<script>
+  const log = document.getElementById('log');
+  const summaryEl = document.getElementById('summary');
+  let callSid = 'DEMO-' + Math.random().toString(36).slice(2, 10);
+
+  function bubble(text, who, meta) {
+    const div = document.createElement('div');
+    div.className = 'bubble ' + who;
+    div.textContent = text;
+    if (meta) {
+      const m = document.createElement('div');
+      m.className = 'meta'; m.textContent = meta;
+      div.appendChild(m);
+    }
+    log.appendChild(div);
+    div.scrollIntoView({behavior: 'smooth', block: 'end'});
+  }
+
+  async function send(message) {
+    const res = await fetch('/simulate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({call_sid: callSid, message: message || null})
+    });
+    const data = await res.json();
+    callSid = data.call_sid;
+    bubble(data.reply, 'bot',
+      'intent: ' + data.intent + ' · bahasa: ' + data.language +
+      (data.escalated ? ' · diteruskan ke manusia' : ''));
+    summaryEl.textContent = JSON.stringify(data.summary, null, 2);
+    if (window.speechSynthesis) {
+      const u = new SpeechSynthesisUtterance(data.reply);
+      u.lang = data.language === 'en' ? 'en-US' : 'id-ID';
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    }
+  }
+
+  document.getElementById('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = document.getElementById('input');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    bubble(text, 'me');
+    await send(text);
+  });
+
+  document.querySelectorAll('.chips button').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      bubble(btn.dataset.msg, 'me');
+      await send(btn.dataset.msg);
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click', async () => {
+    await fetch('/calls/' + callSid + '/reset', {method: 'POST'});
+    callSid = 'DEMO-' + Math.random().toString(36).slice(2, 10);
+    log.innerHTML = '';
+    await send(null);
+  });
+
+  send(null); // greeting
+</script>
+</body>
+</html>
