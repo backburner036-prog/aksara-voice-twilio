@@ -220,3 +220,5 @@ tests/                pytest suite (offline)
 MIT — see [LICENSE](LICENSE).
 
 **Docs:** [Development guide](docs/DEVELOPMENT.md)
+
+**Docs:** [Troubleshooting](docs/TROUBLESHOOTING.md)
