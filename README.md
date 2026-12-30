@@ -1,5 +1,7 @@
 # Aksara Voice
 
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
 **A bilingual (Bahasa Indonesia / English) AI phone receptionist for Indonesian
 small businesses (UMKM), built on Twilio ConversationRelay.**
 
