@@ -2,6 +2,8 @@
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
+**Docs:** [FAQ](FAQ.md) · [AGENTS.md](AGENTS.md) · [CHANGELOG](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
 **A bilingual (Bahasa Indonesia / English) AI phone receptionist for Indonesian
 small businesses (UMKM), built on Twilio ConversationRelay.**
 
